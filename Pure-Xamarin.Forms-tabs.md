@@ -11,7 +11,7 @@ We'll see two different examples of layout with the Silly! App (https://github.c
 Let's consider this view:
 
 <p align="center">
-  <img src="__Docs__/android_top_tabs.png" width="250" />
+  <img src="Images/android_top_tabs.png" width="250" />
 </p>
 
 And let's have a look at its code:
@@ -64,7 +64,7 @@ You can see a ```ShadowType``` property. It adds a nice little shadow "à la Mat
 You can also see a mysterious ```Animate``` property. It just adds a nice appearing effect. It's really just a little bonus.
 
 <p align="center">
-  <img src="__Docs__/top_tabs.gif" width="250" />
+  <img src="Images/top_tabs.gif" width="250" />
 </p>
 
 ### View model
@@ -129,7 +129,7 @@ The tab style is defined in the content page resources, but we could put it the 
 ```
 
 <p align="center">
-  <img src="__Docs__/ios_bottom_tabs.png" width="250" />
+  <img src="Images/ios_bottom_tabs.png" width="250" />
 </p>
 
 And let's have a look at its xaml:
@@ -176,7 +176,7 @@ And let's have a look at its xaml:
 ```
 
 <p align="center">
-  <img src="__Docs__/bottom_tabs.gif" width="250" />
+  <img src="Images/bottom_tabs.gif" width="250" />
 </p>
 
 #### Styling
@@ -202,7 +202,7 @@ As I said, your designer can go cuckoo and you won't even sweat it.
 <br>Just extend the abstract ```TabItem``` and fulfill the wildest dreams of your colleagues.
 
 <p align="center">
-  <img src="__Docs__/spam_tabs.gif" width="250" />
+  <img src="Images/spam_tabs.gif" width="250" />
 </p>
 
 ```xml

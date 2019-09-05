@@ -1,5 +1,3 @@
-## Pure Xamarin.Forms tabs
-
 Please read the full article on tabs here:
 
 https://www.sharpnado.com/pure-xamarin-forms-tabs/

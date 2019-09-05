@@ -1,5 +1,3 @@
-## HorizontalListView and Grid mode
-
 You can find the blog post on www.sharpnado.com/a-real-horizontal-list-view/.
 
 ### Linear layout

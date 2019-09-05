@@ -1,5 +1,3 @@
-## TaskLoaderView
-
 You can find the blog post on www.sharpnado.com/taskloaderview-async-init-made-easy/.
 
 ```xml

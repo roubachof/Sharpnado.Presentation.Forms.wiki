@@ -196,7 +196,9 @@ And let's have a look at its xaml:
 
 ### Scrollable tabs
 
-![scrollable tabs](Images/scrollable_tabs_all_tab.gif)
+<p align="center">
+  <img src="Images/scrollable_tabs_all_tab.gif" width="250" />
+</p>
 
 A new Property `TabType` was added to the `TabHostView`: 
 
@@ -215,7 +217,9 @@ Sometimes your designer wants to spice-up a bit the bottom bar tabs by adding a 
 
 So I created the `TabButton` for scenarios like this.
 
-![tab button](Images/tab_circle_button.png)
+<p align="center">
+  <img src="Images/tab_circle_button.png" width="250" />
+</p>
 
 It has a load of properties to fulfill your designer wildest dreams:
 
@@ -276,7 +280,10 @@ So just a bit of translation and scale here.
 
 You can also decide to have a more boring button, why not?
 
-![boring button](Images/tab_button.png)
+<p align="center">
+  <img src="Images/tab_button.png" width="250" />
+</p>
+
 
 ```xml
 <tabs:TabButton Padding="5"
@@ -292,13 +299,19 @@ You can also decide to have a more boring button, why not?
 
 You can decide whether or not you want the underline to take the whole tab width, or just the text width.
 
-![underline text](Images/scrollable_tabs_underline_text.gif)
+<p align="center">
+  <img src="Images/scrollable_tabs_underline_text.gif" width="250" />
+</p>
 
 `BottomTabItem.IsTextVisible=(true|false)`
 
 If you like your bottom bar items without text:
 
-![no text](Images/tab_bottom_notext.png)
+<p align="center">
+  <img src="Images/tab_bottom_notext.png" width="250" />
+</p>
+
+
 ### Custom SPAM tabs !
 
 As I said, your designer can go cuckoo and you won't even sweat it.

@@ -210,7 +210,7 @@ public enum TabType
     Scrollable,
 }
 ```
-## TabButton
+### TabButton
 
 Sometimes your designer wants to spice-up a bit the bottom bar tabs by adding a button like a take a picture button. The issue is that the semantic differs from the others tabs since you will make an action instead of swaping views.
 

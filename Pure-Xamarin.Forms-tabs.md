@@ -194,6 +194,111 @@ And let's have a look at its xaml:
 </ContentPage.Resources>
 ```
 
+### Scrollable tabs
+
+![scrollable tabs](Images/scrollable_tabs_all_tab.gif)
+
+A new Property `TabType` was added to the `TabHostView`: 
+
+```csharp
+public TabType TabType
+
+public enum TabType
+{
+    Fixed = 0,
+    Scrollable,
+}
+```
+## TabButton
+
+Sometimes your designer wants to spice-up a bit the bottom bar tabs by adding a button like a take a picture button. The issue is that the semantic differs from the others tabs since you will make an action instead of swaping views.
+
+So I created the `TabButton` for scenarios like this.
+
+![tab button](Images/tab_circle_button.png)
+
+It has a load of properties to fulfill your designer wildest dreams:
+
+```csharp
+public string IconImageSource
+
+public ICommand TapCommand
+
+public int CornerRadius
+
+public Color ButtonBackgroundColor
+
+public Thickness ButtonPadding
+
+public double ButtonWidthRequest
+
+public double ButtonHeightRequest
+
+public double ButtonCircleSize
+```
+
+For the circle button the issue is that most of the time, you want it to be bigger and to come out a bit of the bar. It needs a little trick to make it works. For example this is the source of the above circle button:
+
+```xml
+<tabs:TabHostView x:Name="TabHost"
+                    Grid.Row="2"
+                    BackgroundColor="White"
+                    SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
+                    ShadowType="Top"
+                    TabType="Fixed">
+    <tabs:TabHostView.Tabs>
+        <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
+                            IconImageSource="house_96.png"
+                            Label="{localization:Translate Tabs_Home}" />
+        <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
+                            IconImageSource="list_96.png"
+                            Label="{localization:Translate Tabs_List}" />
+
+        <!--  Circle button  -->
+        <tabs:TabButton ButtonBackgroundColor="Accent"
+                        ButtonCircleSize="60"
+                        ButtonPadding="15"
+                        IconImageSource="camera_96.png"
+                        Scale="1.3"
+                        TranslationY="-10" />
+
+        <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
+                            IconImageSource="grid_view_96.png"
+                            Label="{localization:Translate Tabs_Grid}" />
+        <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
+                            IconImageSource="house_96.png"
+                            Label="{localization:Translate Tabs_Home}" />
+    </tabs:TabHostView.Tabs>
+</tabs:TabHostView>
+```
+
+So just a bit of translation and scale here.
+
+You can also decide to have a more boring button, why not?
+
+![boring button](Images/tab_button.png)
+
+```xml
+<tabs:TabButton Padding="5"
+                ButtonBackgroundColor="Accent"
+                ButtonPadding="10"
+                CornerRadius="5"
+                IconImageSource="camera_96.png" />
+```
+
+### New properties
+
+`UnderlinedTabItem.UnderlineAllTab=(true|false)`
+
+You can decide whether or not you want the underline to take the whole tab width, or just the text width.
+
+![underline text](Images/scrollable_tabs_underline_text.gif)
+
+`BottomTabItem.IsTextVisible=(true|false)`
+
+If you like your bottom bar items without text:
+
+![no text](Images/tab_bottom_notext.png)
 ### Custom SPAM tabs !
 
 As I said, your designer can go cuckoo and you won't even sweat it.

@@ -2,6 +2,8 @@
   - [UnderlinedTabItem with ViewSwitcher](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/Pure-Xamarin.Forms-tabs#underlinedtabitem-with-viewswitcher)
   - [View model](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/Pure-Xamarin.Forms-tabs#view-model)
   - [BottomTabItem with ViewSwitcher](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/Pure-Xamarin.Forms-tabs#bottomtabitem-with-viewswitcher)
+  - [Scrollable Tabs](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/Pure-Xamarin.Forms-tabs#scrollable-tabs)
+  - [Circle tab button](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/Pure-Xamarin.Forms-tabs#tabbutton)
   - [Custom SPAM tabs !](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/Pure-Xamarin.Forms-tabs#custom-spam-tabs-)
 - [HorizontalListView, Grid and Carousel](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/HorizontalListView-Grid-And-Carousel)
   - [Linear layout](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/HorizontalListView-Grid-And-Carousel#linear-layout)

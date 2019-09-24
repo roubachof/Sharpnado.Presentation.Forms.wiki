@@ -1,8 +1,7 @@
-Please read the full article on tabs here:
+Please read the articles on tabs here:
 
-https://www.sharpnado.com/pure-xamarin-forms-tabs/
-
-We'll see two different examples of layout with the Silly! App (https://github.com/roubachof/Xamarin-Forms-Practices).
+* https://www.sharpnado.com/pure-xamarin-forms-tabs/
+* https://www.sharpnado.com/scrollable-tabs-and-circle-button-in-tabs/
 
 ### UnderlinedTabItem with ViewSwitcher
 

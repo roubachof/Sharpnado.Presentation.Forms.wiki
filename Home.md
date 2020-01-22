@@ -12,7 +12,4 @@
   - [Drag and drop](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/HorizontalListView-Grid-And-Carousel#drag-and-drop)
   - [Others properties](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/HorizontalListView-Grid-And-Carousel#others-properties)
   - [Some implementation details](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/HorizontalListView-Grid-And-Carousel#some-implementation-details)
-- [TaskLoaderView](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/TaskLoaderView)
-  - [Wait but how does it work ??](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/TaskLoaderView#wait-but-how-does-it-work-)
-  - [Man, just tell me how to use the thing](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/TaskLoaderView#man-just-tell-me-how-to-use-the-thing)
-  - [Cherry on the cake](https://github.com/roubachof/Sharpnado.Presentation.Forms/wiki/TaskLoaderView#cherry-on-the-cake)
+- [TaskLoaderView](https://github.com/roubachof/Sharpnado.TaskLoaderView)

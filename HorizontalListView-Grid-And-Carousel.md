@@ -1,5 +1,13 @@
 You can find the blog post on www.sharpnado.com/a-real-horizontal-list-view/.
 
+### Silly! app
+
+The HorizontalListView is presented in the Silly! app in the following repository:
+
+https://github.com/roubachof/Xamarin-Forms-Practices
+
+If you want to know how to use it, it's the best place to start.
+
 ### Linear layout
 
 ```csharp
@@ -182,6 +190,16 @@ https://www.sharpnado.com/paginator-platform-independent/
 
 If you want to have both drag and drop enabled and still be able to tap the item, you need to use the ```TapCommand``` instead of the ```TapCommandEffect```.
 It's less nice since you won't have the nice color ripple, but it will work :)
+
+The only thing you have to do to enable drag and drop is setting `EnableDragAndDrop` to `true`.
+
+**Remark:** You don't have to inherit from `DraggableViewCell`, any `ViewCell` can be dragged.
+
+#### DraggableViewCell
+
+The `DraggableViewCell` is useful for using triggers on the `IsDragAndDropping` property (changing its background color or elevation during drag and drop for example).
+
+You can also disable the drag and drop for certain cells thanks to the `IsDraggable` property.
 
 ### Others properties
 

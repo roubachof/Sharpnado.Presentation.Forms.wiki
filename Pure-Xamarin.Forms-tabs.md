@@ -42,9 +42,11 @@ And let's have a look at its code:
                       BackgroundColor="White"
                       SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
                       ShadowType="Bottom">
-        <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Quote}" />
-        <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Filmography}" />
-        <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Meme}" />
+        <tabs:TabHostView.Tabs>
+            <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Quote}" />
+            <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Filmography}" />
+            <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Meme}" />
+        <tabs:TabHostView.Tabs>
     </tabs:TabHostView>
 
     <ScrollView Grid.Row="5">
@@ -166,15 +168,17 @@ And let's have a look at its xaml:
                       BackgroundColor="White"
                       SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
                       ShadowType="Top">
-        <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
-                            IconImageSource="house_96"
-                            Label="{localization:Translate Tabs_Home}" />
-        <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
-                            IconImageSource="list_96"
-                            Label="{localization:Translate Tabs_List}" />
-        <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
-                            IconImageSource="grid_view_96"
-                            Label="{localization:Translate Tabs_Grid}" />
+        <tabs:TabHostView.Tabs>
+            <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
+                                IconImageSource="house_96"
+                                Label="{localization:Translate Tabs_Home}" />
+            <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
+                                IconImageSource="list_96"
+                                Label="{localization:Translate Tabs_List}" />
+            <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
+                                IconImageSource="grid_view_96"
+                                Label="{localization:Translate Tabs_Grid}" />
+        <tabs:TabHostView.Tabs>
     </tabs:TabHostView>
 
 </Grid>

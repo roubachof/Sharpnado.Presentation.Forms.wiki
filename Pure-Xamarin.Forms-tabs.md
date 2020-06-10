@@ -46,7 +46,7 @@ And let's have a look at its code:
             <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Quote}" />
             <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Filmography}" />
             <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Meme}" />
-        <tabs:TabHostView.Tabs>
+        </tabs:TabHostView.Tabs>
     </tabs:TabHostView>
 
     <ScrollView Grid.Row="5">
@@ -178,7 +178,7 @@ And let's have a look at its xaml:
             <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
                                 IconImageSource="grid_view_96"
                                 Label="{localization:Translate Tabs_Grid}" />
-        <tabs:TabHostView.Tabs>
+        </tabs:TabHostView.Tabs>
     </tabs:TabHostView>
 
 </Grid>
@@ -358,10 +358,11 @@ As I said, your designer can go cuckoo and you won't even sweat it.
                   BackgroundColor="White"
                   SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
                   ShadowType="Top">
-    <tb:SpamTab SpamImage="spam_classic_home" />
-    <tb:SpamTab SpamImage="spam_classic_list" />
-    <tb:SpamTab SpamImage="spam_classic_grid" />
-
+    <tabs:TabHostView.Tabs>
+        <tb:SpamTab SpamImage="spam_classic_home" />
+        <tb:SpamTab SpamImage="spam_classic_list" />
+        <tb:SpamTab SpamImage="spam_classic_grid" />
+    </tabs:TabHostView.Tabs>
 ...
 
 ```

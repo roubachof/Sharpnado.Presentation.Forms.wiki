@@ -2,6 +2,7 @@ Please read the articles on tabs here:
 
 * https://www.sharpnado.com/pure-xamarin-forms-tabs/
 * https://www.sharpnado.com/scrollable-tabs-and-circle-button-in-tabs/
+* https://www.sharpnado.com/segmented-control/
 
 ### Silly! app
 
@@ -11,12 +12,23 @@ https://github.com/roubachof/Xamarin-Forms-Practices
 
 If you want to know how to use them, it's the best place to start.
 
+### v1.7 Breaking changes
+
+Starting from 1.7, the `TabHostView` inherits directly from `Shadows`. It means you can add as many shades as you like to your tab bar.
+It behaves exactly the same as the `Shadows` component.
+
+Since shadows are now handled by `Shades`, the old shadow renderers have been removed.
+The `ShadowType` property is gone.
+
+For more information about custom shades, visit the [Sharpnado.Shadows](https://github.com/roubachof/Sharpnado.Shadows) repo.
+
+
 ### UnderlinedTabItem with ViewSwitcher
 
 Let's consider this view:
 
 <p align="center">
-  <img src="Images/android_top_tabs.png" width="250" />
+  <img src="Images/dark/android_fixed_tabs.gif" width="250" />
 </p>
 
 And let's have a look at its code:
@@ -39,9 +51,8 @@ And let's have a look at its code:
     <tabs:TabHostView x:Name="TabHost"
                       Grid.Row="4"
                       Margin="-16,0"
-                      BackgroundColor="White"
-                      SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
-                      ShadowType="Bottom">
+                      BackgroundColor="#272727"
+                      SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}">
         <tabs:TabHostView.Tabs>
             <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Quote}" />
             <tabs:UnderlinedTabItem Style="{StaticResource TabStyle}" Label="{loc:Translate Tabs_Filmography}" />
@@ -65,19 +76,12 @@ The ```TabHostView``` and the ```ViewSwitcher``` are really two independent comp
 
 Since they don't know each other, you just need to link them through their ```SelectedIndex``` property. You will bind the ```ViewSwitcher``` to your view model, and the ```TabHostView``` to the ```ViewSwitcher```'s ```SelectedIndex``` property.
 
-You can see a ```ShadowType``` property. It adds a nice little shadow "à la Material" to bring you the nice and fancy elevation effect.
-<br>For top tabs, we want the shadow at the ```Bottom``` of our tabs.
-
 You can also see a mysterious ```Animate``` property. It just adds a nice appearing effect. It's really just a little bonus.
-
-<p align="center">
-  <img src="Images/top_tabs.gif" width="250" />
-</p>
 
 ### View model
 
 ```csharp
-    public ViewModelLoader<SillyDudeVmo> SillyDudeLoader { get; }
+    public TaskLoaderNotifier<SillyDudeVmo> SillyDudeLoader { get; }
 
     public QuoteVmo Quote { get; private set; }
 
@@ -115,7 +119,7 @@ You can also see a mysterious ```Animate``` property. It just adds a nice appear
 ```
 
 Well I won't go into details it's pretty obvious.
-If you want to know more about the mystery ```ViewModelLoader```, please read this post (https://www.sharpnado.com/taskloaderview-async-init-made-easy/).
+If you want to know more about the mystery ```TaskLoaderNotifier```, please read this post (https://www.sharpnado.com/taskloaderview-2-0-lets-burn-isbusy-true/).
 
 #### Styling
 
@@ -125,34 +129,31 @@ The tab style is defined in the content page resources, but we could put it the 
 <ContentPage.Resources>
     <ResourceDictionary>
         <Style x:Key="TabStyle" TargetType="tabs:UnderlinedTabItem">
-            <Setter Property="SelectedTabColor" Value="{StaticResource White}" />
+            <Setter Property="SelectedTabColor" Value="{StaticResource AccentColor}" />
             <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
             <Setter Property="LabelSize" Value="14" />
-            <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
             <Setter Property="UnselectedLabelColor" Value="White" />
         </Style>
     </ResourceDictionary>
 </ContentPage.Resources>
 ```
 
-<p align="center">
-  <img src="Images/ios_bottom_tabs.png" width="250" />
-</p>
+### BottomTabItem with Neumorphism and corner radius
 
 And let's have a look at its xaml:
 
 ```xml
-<Grid ColumnSpacing="0" RowSpacing="0">
+<Grid ColumnSpacing="0" RowSpacing="0"
+      BackgroundColor="#F0F0F3">
     <Grid.RowDefinitions>
         <RowDefinition Height="{StaticResource ToolbarHeight}" />
         <RowDefinition Height="*" />
-        <RowDefinition x:Name="BottomBarRowDefinition" Height="{StaticResource BottomBarHeight}" />
+        <RowDefinition Height="95" />
     </Grid.RowDefinitions>
 
     <tb:Toolbar Title="Silly App!"
                 BackgroundColor="{StaticResource Accent}"
-                ForegroundColor="White"
-                HasShadow="True" />
+                ForegroundColor="White"/>
 
     <tabs:ViewSwitcher x:Name="Switcher"
                        Grid.Row="1"
@@ -163,11 +164,18 @@ And let's have a look at its xaml:
         <customViews:LazyView x:TypeArguments="tabsLayout:GridView" BindingContext="{Binding GridPageViewModel}" />
     </tabs:ViewSwitcher>
 
-    <tabs:TabHostView x:Name="TabHost"
-                      Grid.Row="2"
-                      BackgroundColor="White"
-                      SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
-                      ShadowType="Top">
+    <tabs:TabHostView Grid.Row="2"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Start"
+                      HeightRequest="60"
+                      WidthRequest="280"
+                      TabType="Fixed"
+                      IsSegmented="True"
+                      CornerRadius="30"
+                      Margin="15"
+                      BackgroundColor="#F0F0F3"  
+                      Shades="{sh:NeumorphismShades}"
+                      SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}">
         <tabs:TabHostView.Tabs>
             <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
                                 IconImageSource="house_96"
@@ -184,9 +192,12 @@ And let's have a look at its xaml:
 </Grid>
 ```
 
+*Warning*: the `CornerRadius` property will only be effective if the `IsSegmented` property is true.
+
 <p align="center">
-  <img src="Images/bottom_tabs.gif" width="250" />
+  <img src="Images/ios_segmented_neu.png" width="250" />
 </p>
+
 
 #### Styling
 
@@ -200,6 +211,7 @@ And let's have a look at its xaml:
             <Setter Property="FontFamily" Value="{StaticResource FontLight}" />
             <Setter Property="LabelSize" Value="14" />
             <Setter Property="IconSize" Value="28" />
+            <Setter Property="IsTextVisible" Value="False" />
         </Style>
     </ResourceDictionary>
 </ContentPage.Resources>
@@ -208,7 +220,7 @@ And let's have a look at its xaml:
 ### Scrollable tabs
 
 <p align="center">
-  <img src="Images/scrollable_tabs_all_tab.gif" width="250" />
+  <img src="Images/dark/ios_scrollable_tabs.gif" width="250" />
 </p>
 
 A new Property `TabType` was added to the `TabHostView`: 
@@ -222,6 +234,75 @@ public enum TabType
     Scrollable,
 }
 ```
+
+### Segmented control
+
+Since version 1.7 we can mimic iOS segmented control style.
+
+A new tab item has been created: the `SegmentedTabItem`.
+Use it with `IsSegmented`, `SegmentedOutlineColor`, and `SegmentedHasSeparator`, and you will have the classic iOS style.
+
+<p align="center">
+  <img src="Images/ios_segmented_light_ferrel.png" width="250" />
+</p>
+
+```xml
+<tabs:TabHostView x:Name="TabHost"
+                    Grid.Row="4"
+                    HeightRequest="40"
+                    Margin="20,15,20,0"
+                    VerticalOptions="Center"
+                    BackgroundColor="#F0F0F3"
+                    Shades="{sh:SingleShade Offset='0,8',
+                                            BlurRadius=10,
+                                            Color={StaticResource Accent}
+                                            Opacity=0.2}"
+                    CornerRadius="20"
+                    IsSegmented="True"
+                    SegmentedHasSeparator="True"
+                    SegmentedOutlineColor="{StaticResource Accent}"
+                    TabType="Fixed"
+                    SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}">
+    <tabs:TabHostView.Tabs>
+        <tabs:SegmentedTabItem Style="{StaticResource SegmentedTabStyle}" Label="Quote" />
+        <tabs:SegmentedTabItem Style="{StaticResource SegmentedTabStyle}" Label="Movies" />
+        <tabs:SegmentedTabItem Style="{StaticResource SegmentedTabStyle}" Label="Meme" />
+    </tabs:TabHostView.Tabs>
+</tabs:TabHostView>
+```
+
+```xml
+<Style x:Key="SegmentedTabStyle" TargetType="tabs:SegmentedTabItem">
+    <Setter Property="SelectedTabColor" Value="{StaticResource Accent}" />
+    <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+    <Setter Property="LabelSize" Value="14" />
+    <Setter Property="SelectedLabelColor" Value="#F0F0F3" />
+    <Setter Property="UnselectedLabelColor" Value="Gray" />
+</Style>
+```
+
+##### Properties
+
+<table>
+  <tr>
+    <td><code>IsSegmented</code></td>
+    <td>Enables segmentation thus clipping for the <code>TabHostView</code>.</td>
+  </tr>
+  <tr>
+    <td><code>CornerRadius</code></td>
+    <td>Sets the corner radius for the view.<br> Only works if <code>IsSegmented</code> is set to true.</td>
+  </tr>
+  <tr>
+    <td><code>SegmentedOutlineColor</code></td>
+    <td>Sets the corner radius for the view.<br> Only works if <code>IsSegmented</code> is set to true.</td>
+  </tr>
+  <tr>
+    <td><code>SegmentedHasSeparator</code></td>
+    <td>Sets a separator between each tab item, the color is given by the <code>SegmentedOutlineColor</code> property.</td>
+  </tr>
+</table>
+
+
 ### TabButton
 
 Sometimes your designer wants to spice-up a bit the bottom bar tabs by adding a button like a take a picture button. The issue is that the semantic differs from the others tabs since you will make an action instead of swaping views.
@@ -229,7 +310,7 @@ Sometimes your designer wants to spice-up a bit the bottom bar tabs by adding a 
 So I created the `TabButton` for scenarios like this.
 
 <p align="center">
-  <img src="Images/tab_circle_button.png" width="250" />
+  <img src="Images/dark.png" width="250" />
 </p>
 
 It has a load of properties to fulfill your designer wildest dreams:
@@ -257,9 +338,8 @@ For the circle button the issue is that most of the time, you want it to be bigg
 ```xml
 <tabs:TabHostView x:Name="TabHost"
                     Grid.Row="2"
-                    BackgroundColor="White"
+                    BackgroundColor="#272727"
                     SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
-                    ShadowType="Top"
                     TabType="Fixed">
     <tabs:TabHostView.Tabs>
         <tabs:BottomTabItem Style="{StaticResource BottomTabStyle}"
@@ -273,7 +353,7 @@ For the circle button the issue is that most of the time, you want it to be bigg
         <tabs:TabButton ButtonBackgroundColor="Accent"
                         ButtonCircleSize="60"
                         ButtonPadding="15"
-                        IconImageSource="camera_96.png"
+                        IconImageSource="theme.png"
                         Scale="1.3"
                         TranslationY="-10" />
 
@@ -356,8 +436,7 @@ As I said, your designer can go cuckoo and you won't even sweat it.
 <tabs:TabHostView x:Name="TabHost"
                   Grid.Row="2"
                   BackgroundColor="White"
-                  SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}"
-                  ShadowType="Top">
+                  SelectedIndex="{Binding Source={x:Reference Switcher}, Path=SelectedIndex, Mode=TwoWay}">
     <tabs:TabHostView.Tabs>
         <tb:SpamTab SpamImage="spam_classic_home" />
         <tb:SpamTab SpamImage="spam_classic_list" />
